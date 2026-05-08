@@ -1,0 +1,94 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order Item',
+    typeNamePlural: 'Purchase Order Items',
+    title: { type: #STANDARD, value: 'PurchaseOrder' },
+    description: { value: 'PurchaseOrderItem' }
+  }
+}
+annotate view ZC_PO_ALP_PRG with
+{
+  @UI.facet: [
+    /* Header Facet */
+    {
+      id:              'HeaderData',
+      purpose:         #HEADER,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'HeaderDetails'
+    },
+    
+    /* Main Tab */
+    {
+      id:              'GeneralInfoTab',
+      label:           'General Information',
+      type:            #COLLECTION,
+      position:        10
+    },
+    
+    /* Section: Order Details */
+     {
+      id:              'BasicDataSection',
+      parentId:        'GeneralInfoTab',      
+      label:           'Order Details',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'BasicDataGroup',
+      position:        10
+    },
+    
+    /* Section: Amounts & Quantities */
+    {
+      id:              'FinancialSection',
+      parentId:        'GeneralInfoTab',      
+      label:           'Amounts & Quantities',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FinancialGroup',
+      position:        20
+    }
+  ]
+
+  /* Header Group */
+  @UI.fieldGroup: [{ qualifier: 'HeaderDetails', position: 10 }]
+  Supplier;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderDetails', position: 20 }]
+  CompanyCode;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderDetails', position: 30 }]
+  NetAmount;
+
+  /* Order Details Group */
+  @UI.fieldGroup: [{ qualifier: 'BasicDataGroup', position: 10 }]
+  Material;
+
+  @UI.fieldGroup: [{ qualifier: 'BasicDataGroup', position: 20 }]
+  PurchasingGroup;
+
+  @UI.fieldGroup: [{ qualifier: 'BasicDataGroup', position: 30 }]
+  PurchaseOrderType;
+
+  @UI.fieldGroup: [{ qualifier: 'BasicDataGroup', position: 40 }]
+  CreationDate;
+
+  @UI.fieldGroup: [{ qualifier: 'BasicDataGroup', position: 50 }]
+  CreatedBy;
+
+  /* Financial Measures Group */
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 10 }]
+  Quantity;
+
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 20 }]
+  Unit;
+
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 30 }]
+  Currency;
+
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 40, label: 'Total PO Count' }]
+  POCount; 
+
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 50 }]
+  ApprovedCount;
+
+  @UI.fieldGroup: [{ qualifier: 'FinancialGroup', position: 60 }]
+  TimePeriodCategory;
+}

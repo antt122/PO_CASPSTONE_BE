@@ -1,0 +1,134 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Material Detail',
+    typeNamePlural: 'Materials',
+    title: { type: #STANDARD, value: 'Material' },
+    description: { type: #STANDARD, value: 'ProductName' }
+}
+annotate view ZC_PO_ALP_MATERIAL with
+{
+  @UI.facet: [
+    //Header Facets 
+    {
+      id:              'HeaderVolume',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'DP_TotalVolume',
+      position:        10
+    },
+    {
+      id:              'HeaderItemCount',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'DP_ItemCount',
+      position:        20
+    },
+
+    //Body Facets
+    //General Information
+    {
+      id:              'GeneralInfo',
+      type:            #COLLECTION,
+      label:           'General Information',
+      position:        10
+    },
+    {
+      id:              'GeneralInfoGrp',
+      parentId:        'GeneralInfo',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_General',
+      position:        10
+    },
+
+    //Purchasing Details
+    {
+      id:              'PurchasingInfo',
+      type:            #COLLECTION,
+      label:           'Purchasing Details',
+      position:        20
+    },
+    {
+      id:              'PurchasingGrp',
+      parentId:        'PurchasingInfo',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Purchasing',
+      position:        10
+    },
+
+    //Administrative Data
+    {
+      id:              'AdminInfo',
+      type:            #COLLECTION,
+      label:           'Administrative Data',
+      position:        30
+    },
+    {
+      id:              'AdminGrp',
+      parentId:        'AdminInfo',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Admin',
+      position:        10
+    }
+  ]
+
+  @UI.lineItem:       [{ position: 10, label: 'Material' }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_General', position: 10 }]
+  Material;
+
+  @UI.lineItem:       [{ position: 30, label: 'Material Description' }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_General', position: 20 }]
+  ProductName;
+
+  //@UI.lineItem:       [{ position: 40, label: 'Material Type' }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_General', position: 30 }]
+  MaterialType;
+
+  @UI.hidden: true
+  @UI.fieldGroup:     [{ qualifier: 'FG_General', position: 40 }] 
+  MaterialGroup;
+
+  @UI.lineItem:       [{ position: 50, label: 'Plant' }]
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Purchasing', position: 10 }]
+  Plant;
+
+  @UI.lineItem:       [{ position: 55, label: 'Company Code' }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Purchasing', position: 20 }]
+  CompanyCode;
+
+  @UI.lineItem:       [{ position: 20, label: 'PO Type' }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Purchasing', position: 30 }]
+  PurchaseOrderType;
+
+  @UI.lineItem:       [{ position: 60, label: 'Purchasing Group' }]
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Purchasing', position: 40 }]
+  PurchasingGroup;
+
+  @UI.fieldGroup:     [{ qualifier: 'FG_Purchasing', position: 50 }]
+  Vendor;
+
+  @UI.lineItem:       [{ position: 65, label: 'Created On' }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Admin', position: 10 }]
+  CreationDate;
+
+  @UI.lineItem:       [{ position: 70, label: 'Created By' }]
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup:     [{ qualifier: 'FG_Admin', position: 20 }]
+  CreatedBy;
+
+  @UI.selectionField: [{ position: 80 }]
+  TimePeriodCategory;
+
+  //MEASURES 
+  @UI.lineItem:       [{ position: 90, label: 'Total Volume' }]
+  @UI.dataPoint:      { qualifier: 'DP_TotalVolume', title: 'Total Volume' }
+  TotalVolume;
+  
+  @UI.lineItem:       [{ position: 100, label: 'Item Count' }]
+  @UI.dataPoint:      { qualifier: 'DP_ItemCount', title: 'Item Count' }
+  ItemCount;
+}

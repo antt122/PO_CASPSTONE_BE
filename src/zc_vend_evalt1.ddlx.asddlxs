@@ -1,0 +1,65 @@
+@Metadata.layer: #CORE
+
+annotate entity ZC_VEND_EVALT1 with
+{
+  @UI.facet: [
+    {
+      id: 'idHeader',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Vendor Overview',
+      position: 10
+    },
+    {
+      id: 'idItem',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Score Details',
+      position: 20,
+      targetElement: '_Item'
+    }
+  ]
+
+  @UI: {
+    lineItem:       [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  Lifnr;
+
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  Gjahr;
+
+  @UI: {
+    lineItem:       [{ position: 30, importance: #HIGH }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }]
+  }
+  Monat;
+
+  @UI: {
+    lineItem:       [{ position: 40, importance: #HIGH }],
+    identification: [{ position: 40 }]
+  }
+  Name1;
+
+  @UI: {
+    lineItem:       [{ position: 50, importance: #HIGH, criticality: 'TotalScore' }],
+    identification: [{ position: 50 }]
+  }
+  TotalScore;
+
+  @UI: {
+    lineItem:       [{ position: 60, importance: #MEDIUM }],
+    identification: [{ position: 60 }]
+  }
+  Erdat;
+
+  @UI: {
+    identification: [{ position: 70 }]
+  }
+  Ernam;
+}

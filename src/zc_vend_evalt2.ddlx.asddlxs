@@ -1,0 +1,34 @@
+@Metadata.layer: #CORE
+
+annotate entity ZC_VEND_EVALT2 with
+{
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }] }
+  lifnr;
+
+  @UI: { lineItem: [{ position: 20 }] }
+  gjahr;
+
+  @UI: { lineItem: [{ position: 30 }] }
+  monat;
+
+  @UI: { lineItem: [{ position: 35, importance: #HIGH }] }
+  VendorName;
+
+  @UI: { lineItem: [{ position: 40, importance: #HIGH, label: 'Tổng sản lượng' }] }
+  Score1;
+
+  @UI: { lineItem: [{ position: 50, importance: #HIGH, label: 'Đa dạng hóa' }] }
+  Score2;
+
+  @UI: { lineItem: [{ position: 60, importance: #HIGH, label: 'Hoạt động gần đây' }] }
+  Score3;
+
+  @UI: { lineItem: [{ position: 70, importance: #HIGH, label: 'Hồ sơ' }] }
+  Score4;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH, label: 'Tiền tệ' }] }
+  Score5;
+
+  @UI: { lineItem: [{ position: 90, importance: #HIGH, label: 'Tình trạng' }] }
+  Score6;
+}

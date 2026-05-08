@@ -1,0 +1,3 @@
+sap.ui.define(["sap/ui/core/mvc/ControllerExtension","sap/m/MessageBox"],function(e,t){"use strict";return e.extend("capstone.ext.controller.ObjectPageExt",{override:{editFlow:{onBeforeSave:function(){var e=this.getView().getBindingContext();var r=e.getP+
+roperty("DeliveryDate");if(r){var o=new Date;o.setHours(0,0,0,0);var n=new Date(r);n.setHours(0,0,0,0);if(n<o){t.error("Delivery date cannot be in the past. Please correct it!");return Promise.reject()}}return Promise.resolve()}}}})});                    
+//# sourceMappingURL=ObjectPageExt.controller.js.map                                                                                                                                                                                                           

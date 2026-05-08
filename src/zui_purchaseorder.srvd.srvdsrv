@@ -1,0 +1,9 @@
+@EndUserText.label: 'Service Definition for Purchase Order'
+define service ZUI_PURCHASEORDER {
+  expose ZC_PurchaseOrder as PurchaseOrder;
+  expose ZC_PurchaseOrderItem as PoItem;
+  expose ZC_PURCHASEORDERLOGTP as PoChangeLog;
+  expose ZC_PurchaseOrder_Attach as Attachment;
+  expose ZC_PurchaseOrder_Text as Text;
+  expose ZI_PoTextVH;
+}

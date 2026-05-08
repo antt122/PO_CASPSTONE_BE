@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZSD_PO_ALP_MATERIALS'
+define service ZSD_PO_ALP_MATERIALS {
+  expose ZC_PO_ALP_MATERIAL as PO_ALP_MATERIAL;
+}

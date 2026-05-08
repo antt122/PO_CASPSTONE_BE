@@ -1,0 +1,137 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order Item',
+    typeNamePlural: 'Purchase Order Items',
+    title: { type: #STANDARD, value: 'PoNumber' },
+    description: { type: #STANDARD, value: 'ProductName' }
+  }
+}
+annotate view ZC_PO_ALP_SUPPLIER with
+{
+  @UI.facet: [
+    //Header Facet
+    {
+      id:              'Header_TotalAmount',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'DP_TotalAmount',
+      position:        10
+    },
+
+    //Body Facet 1: General Information
+    {
+      id:              'GeneralInfo',
+      purpose:         #STANDARD,
+      type:            #COLLECTION,
+      label:           'General Information',
+      position:        10
+    },
+    {
+      id:              'BasicData',
+      purpose:         #STANDARD,
+      parentId:        'GeneralInfo',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Basic',
+      label:           'Basic Data',
+      position:        10
+    },
+
+    //Body Facet 2: Supplier Details
+    {
+      id:              'SupplierDetails',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Supplier',
+      label:           'Supplier Details',
+      position:        20
+    },
+
+    //Body Facet 3: Organizational Data
+    {
+      id:              'OrgData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Org',
+      label:           'Organizational Data',
+      position:        30
+    },
+
+    //Body Facet 4: Quantities & Values
+    {
+      id:              'QuantitiesValues',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'FG_Amounts',
+      label:           'Quantities & Values',
+      position:        40
+    }
+  ]
+
+  //DATAPOINT HEADER
+  @UI.dataPoint: { qualifier: 'DP_TotalAmount', title: 'Total Amount' }
+  TotalAmount;
+
+  // --- FIELD GROUP: BASIC DATA (FG_Basic) ---
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 10 }]
+  PoNumber;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 20 }]
+  PoItem;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 30 }]
+  Material;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 40 }]
+  ProductName;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 50 }]
+  PoType;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 60 }]
+  CreationDate;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 70 }]
+  CreatedBy;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Basic', position: 80 }]
+  ReleaseStatus;
+
+
+  //FIELD GROUP: SUPPLIER (FG_Supplier)
+  @UI.fieldGroup: [{ qualifier: 'FG_Supplier', position: 10 }]
+  Supplier;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Supplier', position: 20 }]
+  SupplierName;
+
+
+  //FIELD GROUP: ORGANIZATIONAL DATA (FG_Org)
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 10 }]
+  CompanyCode;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 20 }]
+  CompanyName;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 30 }]
+  PurchaseOrg;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 40 }]
+  PurchasingGroup;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 50 }]
+  Plant;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Org', position: 60 }]
+  StorageLocation;
+
+
+  
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Amounts', position: 20, label: 'Total Volume' }]
+  TotalVolume;
+  
+  @UI.fieldGroup: [{ qualifier: 'FG_Amounts', position: 40, label: 'Currency' }]
+  Currency;
+}

@@ -1,0 +1,5 @@
+CLASS zbp_i_purchaseordertp DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_purchaseordertp.
+ENDCLASS.
+
+CLASS zbp_i_purchaseordertp IMPLEMENTATION.
+ENDCLASS.

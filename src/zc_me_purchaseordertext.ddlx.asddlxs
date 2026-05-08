@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+annotate view ZC_PurchaseOrder_Text with
+{
+  // ======================================================
+  // 1. FACETS – CẤU TRÚC GIAO DIỆN
+  // ======================================================
+  @UI.facet: [
+    {
+      id       : 'GeneralInfoCollection',
+      type     : #COLLECTION,
+      label    : 'Purchase Order Note',
+      position : 10
+    },
+    {
+      id              : 'NoteDataGroup',
+      parentId        : 'GeneralInfoCollection',
+      type            : #FIELDGROUP_REFERENCE,
+      targetQualifier : 'NoteDetails',
+      label           : 'Note Details',
+      position        : 10
+    }
+  ]
+
+  // ======================================================
+  // 2. FIELDS – TRƯỜNG DỮ LIỆU
+  // ======================================================
+
+  @UI.lineItem   : [ { position: 10, label: 'Note Type' } ]
+  @UI.fieldGroup : [ { position: 10, qualifier: 'NoteDetails', label: 'Note Type' } ]
+  TextId;
+
+  @UI.lineItem       : [ { position: 20, label: 'Content' } ]
+  @UI.fieldGroup     : [ { position: 20, qualifier: 'NoteDetails', label: 'Note Content' } ]
+  @UI.multiLineText  : true
+  TextContent;
+
+  @UI.hidden: true
+  TextUuid;
+
+  @UI.hidden: true
+  PoNumber;
+}

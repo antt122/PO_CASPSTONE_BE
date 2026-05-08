@@ -1,0 +1,185 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order',
+    typeNamePlural: 'Purchase Orders',
+    title: { type: #STANDARD, value: 'PoNumber' },
+    description: { value: 'Supplier' } 
+  },
+  presentationVariant: [{ sortOrder: [{ by: 'LocalLastChangedAt', direction: #DESC }] }] 
+}
+@Search.searchable: true
+annotate view ZC_PurchaseOrder with
+{
+  // =======================================================
+  // 1. DEFINITION OF FACETS (Giao diện tab/nhóm)
+  // =======================================================
+  @UI.facet: [
+    // --- Header General Info ---
+    { id: 'General', type: #COLLECTION, label: 'General Information', position: 10 },
+        { id: 'BasicData', parentId: 'General', type: #IDENTIFICATION_REFERENCE, label: 'Basic Data', position: 10 },
+        { id: 'OrgData', parentId: 'General', type: #FIELDGROUP_REFERENCE, label: 'Organization', position: 20, targetQualifier: 'OrgGroup' },
+
+    // --- Delivery & Payment Info ---
+    { id: 'DeliveryInvoice', type: #COLLECTION, label: 'Delivery & Payment', position: 20 },
+        { id: 'PaymentTerms', parentId: 'DeliveryInvoice', type: #FIELDGROUP_REFERENCE, label: 'Terms', position: 10, targetQualifier: 'TermsGroup' },
+        { id: 'Discount', parentId: 'DeliveryInvoice', type: #FIELDGROUP_REFERENCE, label: 'Cash Discounts', position: 20, targetQualifier: 'DiscountGroup' },
+
+    // --- Related Tables (Line Items, Logs, etc.) ---
+    { id: 'PoItems', type: #LINEITEM_REFERENCE, label: 'Line Items', position: 30, targetElement: '_PoItem' },
+    { id: 'ChangeLog', type: #PRESENTATIONVARIANT_REFERENCE, label: 'Change History', position: 40, targetElement: '_PoChangeLog', targetQualifier: 'SortLog' },
+    { id: 'Attachments', type: #LINEITEM_REFERENCE, label: 'Attachments', position: 50, targetElement: '_Attachment' },
+    { id: 'Notes', type: #LINEITEM_REFERENCE, label: 'Notes', position: 60, targetElement: '_PoText' }
+  ]
+
+  // =======================================================
+  // 2. FIELDS CONFIGURATION
+  // =======================================================
+
+  // --- PO NUMBER & ACTIONS ---
+  @UI: { 
+    lineItem: [
+        { position: 10, importance: #HIGH, label: 'PO Number' }
+        
+        // [QUAN TRỌNG] Nút Delete Hợp nhất (Dùng cho cả Draft & Active)
+        // Đặt label là 'Delete' để người dùng thấy giống nút chuẩn
+        //{ type: #FOR_ACTION, dataAction: 'requestDelete', label: 'Delete', position: 10 } 
+    ], 
+    identification: [
+        { position: 10, label: 'PO Number' }
+
+        // Nút Delete trong màn hình chi tiết
+        //{ type: #FOR_ACTION, dataAction: 'requestDelete', label: 'Delete', position: 10 }
+    ], 
+    selectionField: [{ position: 10 }] 
+  }
+  @Search.defaultSearchElement: true
+  PoNumber;
+
+  // --- PO TYPE ---
+  @UI: { 
+    lineItem:       [{ position: 20, importance: #MEDIUM, label: 'Type' }], 
+    identification: [{ position: 20, label: 'Order Type' }], 
+    selectionField: [{ position: 20 }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_CustomPoTypeVH', element: 'PurchasingDocumentType' } }]
+  PoType;
+
+  // --- SUPPLIER ---
+  @UI: { 
+    lineItem:       [{ position: 30, importance: #HIGH, label: 'Supplier' }], 
+    identification: [{ position: 30, label: 'Supplier' }], 
+    selectionField: [{ position: 30 }] 
+  }
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Supplier', element: 'Supplier' } }]
+  Supplier;
+
+  // --- COMPANY CODE ---
+  @UI: { 
+    lineItem:       [{ position: 40, importance: #MEDIUM }], 
+    fieldGroup:     [{ position: 10, qualifier: 'OrgGroup' }],
+    selectionField: [{ position: 40 }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_CompanyCode', element: 'CompanyCode' } }]
+  CompanyCode;
+
+  // --- PURCHASING ORGANIZATION ---
+  @UI: { 
+    fieldGroup:     [{ position: 20, qualifier: 'OrgGroup' }],
+    selectionField: [{ position: 50 }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization' } }]
+  PurchOrg;
+
+  // --- PURCHASING GROUP ---
+  @UI: { 
+    lineItem:       [{ position: 45, importance: #LOW }],
+    fieldGroup:     [{ position: 30, qualifier: 'OrgGroup' }],
+    selectionField: [{ position: 60 }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingGroup', element: 'PurchasingGroup' } }]
+  PurchGroup;
+
+  // --- DATES ---
+  @UI: { 
+    lineItem:       [{ position: 50, label: 'PO Date' }], 
+    identification: [{ position: 40, label: 'PO Date' }] 
+  }
+  PoDate;
+
+  @UI: { 
+    identification: [{ position: 50, label: 'Created On' }] 
+  }
+  CreatedDate;
+
+  @UI: { 
+    identification: [{ position: 60, label: 'Created By' }] 
+  }
+  CreatedBy;
+  
+  @UI: { 
+    lineItem:       [{ position: 55, label: 'Delivery Date', importance: #HIGH }], 
+    identification: [{ position: 45, label: 'Delivery Date' }] 
+  }
+  FirstDeliveryDate;
+
+  // --- CURRENCY ---
+  @UI: { 
+    identification: [{ position: 70 }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Currency', element: 'Currency' } }]
+  DocumentCurrency;
+
+  // --- PAYMENT TERMS ---
+  @UI: { 
+    fieldGroup:     [{ position: 10, qualifier: 'TermsGroup' }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PaymentTerms', element: 'PaymentTerms' } }]
+  PaymentTerms;
+
+  // --- INCOTERMS ---
+  @UI: { 
+    fieldGroup:     [{ position: 20, qualifier: 'TermsGroup' }] 
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_IncotermsClassification', element: 'IncotermsClassification' } }]
+  Incoterms1;
+  
+  @UI: { 
+    fieldGroup:     [{ position: 30, qualifier: 'TermsGroup', label: 'Incoterms Location' }] 
+  }
+  Incoterms2;
+
+  // --- CASH DISCOUNTS ---
+  @UI: { fieldGroup: [{ position: 10, qualifier: 'DiscountGroup', label: 'Days 1' }] }
+  CashDiscount1Days;
+
+  @UI: { fieldGroup: [{ position: 20, qualifier: 'DiscountGroup', label: 'Percent 1' }] }
+  CashDiscount1Percent;
+
+  @UI: { fieldGroup: [{ position: 30, qualifier: 'DiscountGroup', label: 'Days 2' }] }
+  CashDiscount2Days;
+
+  @UI: { fieldGroup: [{ position: 40, qualifier: 'DiscountGroup', label: 'Percent 2' }] }
+  CashDiscount2Percent;
+
+  @UI: { fieldGroup: [{ position: 50, qualifier: 'DiscountGroup', label: 'Net Days' }] }
+  CashDiscount3Days;
+
+  // --- STATUS / ADMIN ---
+  
+  @UI: { 
+    lineItem:       [{ position: 80, importance: #HIGH, label: 'Release Code' }],
+    identification: [{ position: 85, label: 'Release Code' }]
+  }
+  ReleaseCode;
+  
+  @UI: { lineItem: [{ position: 90, importance: #LOW }] }
+  ProcessingStatus;
+  
+  @UI.hidden: true
+  LocalLastChangedAt;
+  
+  @UI.hidden: true
+  DeletionIndicator;
+}

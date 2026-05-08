@@ -1,0 +1,155 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+    title: { type: #STANDARD, value: 'PoItem' },
+    description: { value: 'ShortText' } 
+  },
+  presentationVariant: [{ sortOrder: [{ by: 'PoItem', direction: #ASC }] }]
+}
+@Search.searchable: true
+annotate view ZC_PurchaseOrderItem with
+{
+  // =======================================================
+  // 1. LAYOUT DEFINITION
+  // =======================================================
+  @UI.facet: [
+    { 
+      id: 'General', 
+      type: #COLLECTION, 
+      label: 'General Information', 
+      position: 10 
+    },
+        { 
+          id: 'BasicDataFacet',      
+          parentId: 'General', 
+          type: #IDENTIFICATION_REFERENCE, 
+          label: 'Product Data', 
+          position: 10 
+        },
+        { 
+          id: 'LogisticsFacet',      
+          parentId: 'General', 
+          type: #FIELDGROUP_REFERENCE, 
+          label: 'Logistics', 
+          position: 20, 
+          targetQualifier: 'LogisticsGroup' 
+        },
+        // ĐƯA AMOUNTS & TAX VÀO CHUNG NHÓM GENERAL
+        { 
+          id: 'PriceFacet',         
+          parentId: 'General',         // <--- Sửa thành General
+          type: #FIELDGROUP_REFERENCE, 
+          label: 'Amounts & Tax', 
+          position: 30,                // <--- Để số 30 để nó đứng kế Logistics
+          targetQualifier: 'PriceGroup' 
+        }
+  ]
+
+  // =======================================================
+  // 2. FIELDS CONFIGURATION
+  // =======================================================
+
+  @UI.hidden: true
+  PoNumber;
+
+  @UI: {
+    lineItem:       [
+      { position: 10, importance: #HIGH },
+      { 
+        type: #FOR_ACTION, 
+        dataAction: 'requestDeleteItem', 
+        label: 'Delete', 
+        invocationGrouping: #CHANGE_SET  
+      } 
+    ],
+    identification: [{ position: 10 }] // Bổ sung để hiện thị key trong màn hình chi tiết
+  }
+  PoItem;
+
+  // --- MATERIAL ---
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH, label: 'Material' }],
+    identification: [{ position: 20 }]
+  }
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Product', element: 'Product' } }]
+  Material;
+
+  @UI: {
+    lineItem:       [{ position: 25, label: 'Description', importance: #HIGH }],
+    identification: [{ position: 25 }]
+  }
+  @Search.defaultSearchElement: true
+  ShortText;
+
+  @UI: {
+    identification: [{ position: 30 }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_MaterialGroup', element: 'MaterialGroup' } }]
+  MaterialGroup;
+
+  // --- QUANTITIES ---
+  @UI: {
+    lineItem:       [{ position: 30 }], 
+    identification: [{ position: 40 }]
+  }  
+  Quantity;
+
+  @UI: {
+    lineItem:       [{ position: 35, label: 'Unit' }], 
+    identification: [{ position: 45 }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_UnitOfMeasure', element: 'UnitOfMeasure' } }]
+  Unit;
+
+  // --- LOGISTICS ---
+  @UI: {
+    lineItem:       [{ position: 40 }], 
+    fieldGroup:     [{ position: 10, qualifier: 'LogisticsGroup' }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Plant', element: 'Plant' } }]
+  Plant;
+
+  @UI: {
+    lineItem:       [{ position: 45 }], 
+    fieldGroup:     [{ position: 20, qualifier: 'LogisticsGroup' }]
+  }
+  @Consumption.valueHelpDefinition: [{ 
+      entity: { name: 'I_StorageLocation', element: 'StorageLocation' },
+      additionalBinding: [{ localElement: 'Plant', element: 'Plant' }] 
+  }]
+  StorageLocation;
+  @UI: {
+    lineItem:       [{ position: 48, label: 'Delivery Date' }],
+    fieldGroup:     [{ position: 30, qualifier: 'LogisticsGroup', label: 'Delivery Date' }]
+  }
+  DeliveryDate;
+
+  // --- PRICING ---
+  @UI: {
+    lineItem:       [{ position: 50 }], 
+    fieldGroup:     [{ position: 10, qualifier: 'PriceGroup' }]
+  }
+  NetPrice;
+
+  @UI: {
+    lineItem:       [{ position: 55 }], 
+    fieldGroup:     [{ position: 20, qualifier: 'PriceGroup' }]
+  }
+  NetAmount;
+
+  @UI.hidden: true 
+  DocumentCurrency;
+
+
+  // --- STATUS ---
+  @UI: {
+    lineItem:       [{ position: 90, label: 'Del?', importance: #LOW }]
+  }
+  DeletionIndicator;
+
+  @UI.hidden: true
+  locallastchangedat;
+}

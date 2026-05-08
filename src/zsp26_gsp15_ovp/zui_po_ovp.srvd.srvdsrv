@@ -1,0 +1,8 @@
+@EndUserText.label: 'Expose for dashboard'
+define service ZUI_PO_OVP {
+  expose ZC_PO_OVP as PoOVP;
+  expose ZC_PO_ALP_SUPPLIER as PO_ALP_SUPPLIER;
+  expose ZC_PO_ALP_MATERIAL as PO_ALP_MATERIAL;
+  expose ZC_VEND_EVALT_ANA as VendEvaltAna;
+  expose ZC_PO_ALP_PRG as PO_ALP_PRGSS;
+}

@@ -1,0 +1,10 @@
+@EndUserText.label: 'Protect read method'
+@MappingRole: true
+define role ZR_PurchaseOrderTP {
+    grant 
+        select 
+            on 
+                ZI_PurchaseOrderTP
+                    where 
+                        ( PurchOrg ) = aspect pfcg_auth( M_BEST_EKO, EKORG, ACTVT = '03' );
+}

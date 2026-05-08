@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZSD_PO_ALP_SUPPLIER'
+define service ZSD_PO_ALP_SUPPLIER {
+  expose ZC_PO_ALP_SUPPLIER as PO_ALP_SUPPLIER;
+}

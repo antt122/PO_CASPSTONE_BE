@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service definition for ZC_VEND_EVALT1'
+define service Z_SRV_VEND_EVALT {
+  expose ZC_VEND_EVALT1 as VendEvalt;
+  expose ZC_VEND_EVALT2 as VendEvalt2;
+  expose ZC_VEND_EVALT_ANA as VendEvaltAna;
+}

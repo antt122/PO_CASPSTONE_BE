@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Attachment',
+    typeNamePlural: 'Attachments',
+    title: { type: #STANDARD, value: 'Filename' }
+  }
+}
+annotate view ZC_PurchaseOrder_Attach with
+{
+  @UI.facet: [
+    {
+      id: 'General',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Attachment Details',
+      position: 10
+    }
+  ]
+
+  // --- ẨN CÁC ID KỸ THUẬT ---
+  @UI.hidden: true
+  AttachUuid;
+
+  @UI.hidden: true
+  PoNumber;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  // --- CẤU HÌNH CỘT HIỂN THỊ ---
+
+  // 1. Tên file
+  @UI.lineItem:       [ { position: 10, label: 'File Name' } ]
+  @UI.identification: [ { position: 10, label: 'File Name' } ]
+  Filename;
+
+  // 2. Nội dung (Đây là chỗ sẽ hiện Link Download)
+  @UI.lineItem:       [ { position: 20, label: 'File Content' } ]
+  @UI.identification: [ { position: 20, label: 'File Content' } ]
+  Attachment;
+
+  // 3. Loại file -> NÊN ẨN ĐI (Vì user không cần nhìn mã 'application/pdf' làm gì)
+  @UI.hidden: true
+  MimeType;
+}

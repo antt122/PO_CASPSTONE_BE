@@ -1,0 +1,88 @@
+@Metadata.layer: #CORE
+
+/* Định nghĩa Chart Chính và Table (Presentation Variant) */
+@UI.presentationVariant: [{
+  qualifier: 'DefaultPresentationVariant',
+  visualizations: [{ type: #AS_CHART, qualifier: 'MainChart' },
+                   { type: #AS_LINEITEM }],
+  sortOrder: [{ by: 'TotalScore', direction: #DESC }]
+},
+{
+  qualifier: 'FilterPostingPeriodPV',
+  maxItems: 12,
+  sortOrder: [{ by: 'PostingPeriod', direction: #ASC }],
+  visualizations: [{ type: #AS_CHART, qualifier: 'ChartPostingPeriod' }]
+},
+{
+  qualifier: 'FilterFiscalYearPV',
+  maxItems: 12,
+  sortOrder: [{ by: 'FiscalYear', direction: #ASC }],
+  visualizations: [{ type: #AS_CHART, qualifier: 'ChartFiscalYear' }]
+},
+{
+  qualifier: 'FilterSupplierPV',
+  maxItems: 20,
+  visualizations: [{ type: #AS_CHART, qualifier: 'ChartSupplier' }]
+}]
+
+@UI.chart: [
+  /* Main Chart: Cột TotalScore theo Vendor */
+  {
+    qualifier: 'MainChart',
+    chartType: #COLUMN,
+    dimensions: ['VendorName'],
+    measures: ['TotalScore'],
+    title: 'Vendor Scores',
+    description: 'Vendor Scores by Name'
+  },
+  /* Visual Filter 1: TotalScore by Supplier (Bar) */
+  {
+    qualifier: 'ChartSupplier',
+    chartType: #BAR,
+    dimensions: ['Supplier'],
+    measures: ['TotalScore']
+  },
+  /* Visual Filter 2: TotalScore by Fiscal Year (Line) */
+  {
+    qualifier: 'ChartFiscalYear',
+    chartType: #LINE,
+    dimensions: ['FiscalYear'],
+    measures: ['TotalScore']
+  },
+  /* Visual Filter 3: TotalScore by Posting Period (Line) */
+  {
+    qualifier: 'ChartPostingPeriod',
+    chartType: #LINE,
+    dimensions: ['PostingPeriod'],
+    measures: ['TotalScore']
+  }
+]
+
+
+annotate entity ZC_VEND_EVALT_ANA with
+{
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'FilterSupplier', position: 10 }]
+  Supplier;
+
+  @UI.lineItem: [{ position: 20 }]
+  VendorName;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'FilterFiscalYear', position: 20 }]
+  FiscalYear;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'FilterPostingPeriod', position: 30 }]
+  PostingPeriod;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.dataPoint: { title: 'Total Score' }
+  TotalScore;
+
+  @UI.lineItem: [{ position: 60 }]
+  CreatedOn;
+}

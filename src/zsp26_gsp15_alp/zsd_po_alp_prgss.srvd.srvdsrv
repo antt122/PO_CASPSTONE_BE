@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZSD_PO_ALP_PRGSS'
+define service ZSD_PO_ALP_PRGSS {
+  expose ZC_PO_ALP_PRG as PO_ALP_PRGSS;
+}

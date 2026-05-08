@@ -1,0 +1,38 @@
+@Metadata.layer: #CORE
+
+@UI.presentationVariant: [{
+  qualifier: 'SortLog',
+  sortOrder: [{
+    by: 'ChangedAt',       
+    direction: #DESC       
+  }],
+  visualizations: [{ type: #AS_LINEITEM }]  // <--- THÊM DÒNG NÀY
+}]
+
+annotate view ZC_PURCHASEORDERLOGTP with
+{
+  @UI.hidden: true // Ẩn cột LogID (người dùng không cần xem chuỗi UUID)
+  LogID;
+
+  @UI.hidden: true // Ẩn PoNumber vì đang đứng trong PO đó rồi
+  PoNumber;
+  
+  // Dùng @UI.lineItem để đẩy các cột ra bảng
+  @UI.lineItem: [{ position: 10, label: 'Thời gian sửa' }]
+  ChangedAt;
+
+  @UI.lineItem: [{ position: 20, label: 'Người sửa' }]
+  ChangedBy;
+
+  @UI.lineItem: [{ position: 30, label: 'Trường thay đổi' }]
+  FieldName;
+
+  @UI.lineItem: [{ position: 40, label: 'Giá trị cũ' }]
+  OldValue;
+
+  @UI.lineItem: [{ position: 50, label: 'Giá trị mới' }]
+  NewValue;
+
+  @UI.lineItem: [{ position: 60, label: 'Lý do' }]
+  ChangeReason;
+}
